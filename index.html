@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e27">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="A premium 7-day posture plan with science-backed exercise videos, daily checklist, and built-in timer. Mobile-first, works in any browser.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Posture Plan">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Posture Plan">
+<meta property="og:description" content="A premium 7-day posture plan with science-backed exercise videos, daily checklist, and built-in timer.">
+<meta property="og:image" content="https://i.ytimg.com/vi/RqcOCBb4arc/maxresdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Posture Plan — Daily Practice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c5cff'/%3E%3Cstop offset='100%25' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='66' font-family='Plus Jakarta Sans,Inter,sans-serif' font-weight='800' font-size='52' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c5cff'/%3E%3Cstop offset='100%25' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='66' font-family='Plus Jakarta Sans,Inter,sans-serif' font-weight='800' font-size='52' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-1: #0a0e27;
+    --bg-2: #151a3d;
+    --card: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.65);
+    --text-dim: rgba(255, 255, 255, 0.45);
+    --accent: #7c5cff;
+    --accent-2: #00d4ff;
+    --accent-grad: linear-gradient(135deg, #7c5cff 0%, #00d4ff 100%);
+    --success: #10dc8e;
+    --warn: #ffb547;
+    --danger: #ff5e7d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-1);
+    background-image:
+        radial-gradient(ellipse at top left, rgba(124, 92, 255, 0.25) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(0, 212, 255, 0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at top right, rgba(255, 94, 125, 0.12) 0%, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        calc(100px + env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+    overscroll-behavior-y: none;
+}
+@supports not ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
+    .glass, .exercise, .tabs, .bottom-nav { background: rgba(20, 24, 60, 0.85); }
+}
+.container { max-width: 640px; margin: 0 auto; }
+h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+
+/* ---------- HEADER ---------- */
+.header {
+    text-align: center;
+    padding: 28px 0 24px;
+}
+.header .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+.header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, #b8c5ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.header .subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* ---------- GLASS CARD ---------- */
+.glass {
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+}
+.glass::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+
+/* ---------- TOP TABS ---------- */
+.tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 6px;
+    background: rgba(10, 14, 39, 0.65);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    position: sticky;
+    top: max(8px, env(safe-area-inset-top));
+    z-index: 50;
+    -webkit-overflow-scrolling: touch;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+    flex: 1 0 auto;
+    padding: 10px 16px;
+    min-height: 40px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 12px;
+    white-space: nowrap;
+    transition: all 0.25s;
+    font-family: inherit;
+}
+.tab.active {
+    background: var(--accent-grad);
+    color: white;
+    box-shadow: 0 6px 20px rgba(124, 92, 255, 0.4);
+}
+
+/* ---------- TODAY HERO ---------- */
+.today-hero {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.25), rgba(0, 212, 255, 0.15));
+    border: 1px solid rgba(124, 92, 255, 0.3);
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+.today-hero::after {
+    content: "";
+    position: absolute;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.4), transparent);
+    top: -100px; right: -50px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.today-hero .day-label {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.today-hero .day-name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.today-hero .day-focus {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+.today-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+    position: relative;
+    z-index: 1;
+}
+.stat-pill {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+}
+.stat-num {
+    font-size: 1.2rem;
+    font-weight: 800;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.stat-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+}
+
+/* ---------- DAY SELECTOR PILLS ---------- */
+.day-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    margin-bottom: 16px;
+}
+.day-pills::-webkit-scrollbar { display: none; }
+.day-pill {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    min-width: 64px;
+    font-family: inherit;
+}
+.day-pill .dn { font-size: 10px; color: var(--text-dim); display: block; }
+.day-pill .dl { font-size: 14px; font-weight: 700; }
+.day-pill.active {
+    background: var(--accent-grad);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 6px 18px rgba(124, 92, 255, 0.4);
+}
+.day-pill.active .dn { color: rgba(255,255,255,0.85); }
+
+/* ---------- SECTION HEADING ---------- */
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 24px 4px 12px;
+}
+.section-heading h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+}
+.section-heading .accent-line {
+    width: 4px; height: 18px;
+    background: var(--accent-grad);
+    border-radius: 4px;
+    margin-right: 10px;
+}
+.section-heading .heading-left { display: flex; align-items: center; }
+.section-heading .count-badge {
+    background: rgba(124, 92, 255, 0.2);
+    color: var(--accent-2);
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ---------- EXERCISE CARD ---------- */
+.exercise {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: transform 0.2s;
+}
+.exercise:active { transform: scale(0.99); }
+.ex-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.ex-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.ex-num {
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--accent-grad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: 0 4px 14px rgba(124, 92, 255, 0.4);
+}
+.ex-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.ex-meta-item {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+.ex-meta-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+.ex-meta-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 2px;
+}
+.cue-box {
+    background: rgba(255, 181, 71, 0.1);
+    border-left: 3px solid var(--warn);
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+}
+.cue-box strong { color: var(--warn); font-weight: 700; }
+
+/* ---------- VIDEO FACADE ---------- */
+.video-wrap {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0a0e27 linear-gradient(135deg, rgba(124, 92, 255, 0.15), rgba(0, 212, 255, 0.08));
+    aspect-ratio: 16 / 9;
+    width: 100%;
+}
+.video-thumb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    background-color: #0a0e27;
+    transition: transform 0.4s;
+    border: none;
+    padding: 0;
+}
+.video-thumb img.thumb-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.video-thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, transparent 40%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+}
+.video-thumb:hover { transform: scale(1.02); }
+.play-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px; height: 64px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s;
+    z-index: 2;
+}
+.video-thumb:hover .play-btn,
+.video-thumb:focus-visible .play-btn {
+    background: var(--accent);
+    border-color: white;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+.play-btn svg { width: 24px; height: 24px; fill: white; margin-left: 3px; }
+.video-iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+.video-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px;
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.18), rgba(0, 212, 255, 0.12));
+    color: var(--text);
+    gap: 10px;
+}
+.video-fallback-title { font-weight: 700; font-size: 14px; }
+.video-fallback-msg { font-size: 12px; color: var(--text-muted); max-width: 240px; }
+.video-fallback .btn { padding: 10px 18px; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.video-source {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+.video-source .src { color: var(--text-dim); }
+.video-source .yt-link {
+    color: var(--accent-2);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.video-source .yt-link:hover { color: var(--accent); }
+
+/* ---------- CHECKLIST ---------- */
+.checklist { list-style: none; }
+.checklist li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 14px;
+    cursor: pointer;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border: 2px solid var(--text-dim);
+    border-radius: 7px;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+.checklist input[type="checkbox"]:checked {
+    background: var(--accent-grad);
+    border-color: transparent;
+}
+.checklist input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    top: 3px; left: 6px;
+    width: 5px; height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.checklist label { flex: 1; cursor: pointer; user-select: none; }
+.checklist li:has(input:checked) label {
+    color: var(--text-dim);
+    text-decoration: line-through;
+}
+.progress-bar {
+    margin: 8px 0 16px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    background: var(--accent-grad);
+    border-radius: 3px;
+    transition: width 0.4s;
+    width: 0%;
+}
+.progress-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+/* ---------- TIMER ---------- */
+.timer-display {
+    text-align: center;
+    font-size: 4rem;
+    font-weight: 800;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 16px 0 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+.timer-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+.btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+.btn-primary {
+    background: var(--accent-grad);
+    color: white;
+    box-shadow: 0 6px 18px rgba(124, 92, 255, 0.4);
+}
+.btn-primary:active { transform: scale(0.97); }
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    border: 1px solid var(--card-border);
+}
+.timer-presets {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.preset {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+    transition: all 0.15s;
+}
+.preset.active {
+    background: rgba(124, 92, 255, 0.2);
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+/* ---------- WEEK GRID ---------- */
+.week-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+.week-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    font-size: 13px;
+}
+.week-row.is-today {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.2), rgba(0, 212, 255, 0.1));
+    border-color: var(--accent);
+}
+.week-row .day { font-weight: 700; color: var(--text); }
+.week-row .focus { color: var(--text-muted); font-size: 12px; }
+.week-row.is-today .day { color: var(--accent-2); }
+
+/* ---------- TIPS ---------- */
+.tips-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+.tip {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    font-size: 13px;
+}
+.tip-icon {
+    flex: 0 0 32px;
+    height: 32px;
+    background: var(--accent-grad);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+/* ---------- BOTTOM NAV ---------- */
+.bottom-nav {
+    position: fixed;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    max-width: 608px;
+    margin: 0 auto;
+    display: flex;
+    background: rgba(10, 14, 39, 0.85);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+.bottom-nav a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 4px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.2s;
+    min-height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.bottom-nav a span {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 2px;
+}
+.bottom-nav a.active { color: var(--text); background: rgba(124, 92, 255, 0.15); }
+.bottom-nav a:active { background: rgba(255, 255, 255, 0.08); }
+
+/* ---------- TAB CONTENT ---------- */
+.tab-panel { display: none; animation: fadeIn 0.3s ease-out; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- CATEGORY FILTER ---------- */
+.cat-filter {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+}
+.cat-filter::-webkit-scrollbar { display: none; }
+.cat-btn {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+}
+.cat-btn.active {
+    background: var(--accent-grad);
+    color: white;
+    border-color: transparent;
+}
+
+/* ---------- BADGE ---------- */
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.badge-core { background: rgba(124, 92, 255, 0.2); color: #b8a4ff; }
+.badge-glutes { background: rgba(255, 181, 71, 0.15); color: var(--warn); }
+.badge-back { background: rgba(0, 212, 255, 0.15); color: var(--accent-2); }
+.badge-stretch { background: rgba(16, 220, 142, 0.15); color: var(--success); }
+.badge-mobility { background: rgba(255, 94, 125, 0.15); color: var(--danger); }
+.badge-routine { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+
+/* ---------- POSTURE GUIDE ---------- */
+.guide-list { list-style: none; }
+.guide-list li {
+    padding: 10px 0;
+    padding-left: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 13px;
+    color: var(--text-muted);
+    position: relative;
+}
+.guide-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent-2);
+    font-weight: 700;
+}
+.guide-list li:last-child { border-bottom: none; }
+.guide-list li strong { color: var(--text); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (min-width: 768px) {
+    .header h1 { font-size: 2.4rem; }
+    .ex-meta { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---------- DESKTOP ENHANCEMENTS ---------- */
+@media (hover: hover) {
+    .day-pill:hover { background: rgba(255, 255, 255, 0.1); }
+    .preset:hover { background: rgba(255, 255, 255, 0.1); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+    .cat-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .bottom-nav a:hover { background: rgba(255, 255, 255, 0.06); color: var(--text); }
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- PRINT ---------- */
+@media print {
+    .tabs, .bottom-nav, .day-pills, .video-wrap, .video-source { display: none !important; }
+    body { background: white; color: black; padding: 12px; }
+    .glass, .exercise { background: white; border: 1px solid #ccc; color: black; box-shadow: none; }
+    .ex-title, h1, h2, h3 { color: black; -webkit-text-fill-color: initial; background: none; }
+    .tab-panel { display: block !important; page-break-after: always; }
+}
+
+/* ---------- SMALL PHONES ---------- */
+@media (max-width: 380px) {
+    .header h1 { font-size: 1.6rem; }
+    .timer-display { font-size: 3.2rem; }
+    .today-hero { padding: 18px; }
+    .stat-num { font-size: 1.05rem; }
+    .ex-num { flex: 0 0 32px; height: 32px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <span class="eyebrow">Daily Practice</span>
+        <h1>Posture Plan</h1>
+        <div class="subtitle">Reliable, science-backed routines</div>
+    </header>
+
+    <!-- TAB NAV -->
+    <nav class="tabs" id="topTabs">
+        <button class="tab active" data-tab="today">Today</button>
+        <button class="tab" data-tab="week">Week</button>
+        <button class="tab" data-tab="library">Library</button>
+        <button class="tab" data-tab="track">Track</button>
+        <button class="tab" data-tab="guide">Guide</button>
+    </nav>
+
+    <!-- ============== TODAY TAB ============== -->
+    <section class="tab-panel active" id="tab-today">
+        <div class="today-hero">
+            <div class="day-label" id="todayLabel">TODAY</div>
+            <div class="day-name" id="todayName">Monday</div>
+            <div class="day-focus" id="todayFocus">Core + Glutes + Stretch</div>
+            <div class="today-stats">
+                <div class="stat-pill"><div class="stat-num" id="statExercises">5</div><div class="stat-label">Exercises</div></div>
+                <div class="stat-pill"><div class="stat-num" id="statTime">~20</div><div class="stat-label">Minutes</div></div>
+                <div class="stat-pill"><div class="stat-num" id="statSets">15</div><div class="stat-label">Total Sets</div></div>
+            </div>
+        </div>
+
+        <div class="day-pills" id="dayPills">
+            <button class="day-pill" data-day="0"><span class="dn">SUN</span><span class="dl">S</span></button>
+            <button class="day-pill" data-day="1"><span class="dn">MON</span><span class="dl">M</span></button>
+            <button class="day-pill" data-day="2"><span class="dn">TUE</span><span class="dl">T</span></button>
+            <button class="day-pill" data-day="3"><span class="dn">WED</span><span class="dl">W</span></button>
+            <button class="day-pill" data-day="4"><span class="dn">THU</span><span class="dl">T</span></button>
+            <button class="day-pill" data-day="5"><span class="dn">FRI</span><span class="dl">F</span></button>
+            <button class="day-pill" data-day="6"><span class="dn">SAT</span><span class="dl">S</span></button>
+        </div>
+
+        <div class="section-heading">
+            <div class="heading-left">
+                <div class="accent-line"></div>
+                <h2>Today's Workout</h2>
+            </div>
+            <span class="count-badge" id="dayCount">5 moves</span>
+        </div>
+
+        <div id="todayWorkout"></div>
+    </section>
+
+    <!-- ============== WEEK TAB ============== -->
+    <section class="tab-panel" id="tab-week">
+        <div class="glass">
+            <div class="section-heading" style="margin-top: 0;">
+                <div class="heading-left">
+                    <div class="accent-line"></div>
+                    <h2>Weekly Schedule</h2>
+                </div>
+            </div>
+            <div class="week-grid" id="weekGrid"></div>
+        </div>
+    </section>
+
+    <!-- ============== LIBRARY TAB ============== -->
+    <section class="tab-panel" id="tab-library">
+        <div class="cat-filter" id="catFilter">
+            <button class="cat-btn active" data-cat="all">All</button>
+            <button class="cat-btn" data-cat="core">Core</button>
+            <button class="cat-btn" data-cat="glutes">Glutes</button>
+            <button class="cat-btn" data-cat="back">Upper Back</button>
+            <button class="cat-btn" data-cat="stretch">Stretch</button>
+            <button class="cat-btn" data-cat="mobility">Mobility</button>
+            <button class="cat-btn" data-cat="routine">Full Routines</button>
+        </div>
+        <div id="libraryList"></div>
+    </section>
+
+    <!-- ============== TRACK TAB ============== -->
+    <section class="tab-panel" id="tab-track">
+        <div class="glass">
+            <div class="section-heading" style="margin-top: 0;">
+                <div class="heading-left">
+                    <div class="accent-line"></div>
+                    <h2>Daily Checklist</h2>
+                </div>
+            </div>
+            <div class="progress-text"><span id="progressText">0 / 7 done</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <ul class="checklist" id="checklist">
+                <li><input type="checkbox" id="c1"><label for="c1">Morning stretch (5 min)</label></li>
+                <li><input type="checkbox" id="c2"><label for="c2">Posture check every hour</label></li>
+                <li><input type="checkbox" id="c3"><label for="c3">Today's workout completed</label></li>
+                <li><input type="checkbox" id="c4"><label for="c4">Hip flexor stretch</label></li>
+                <li><input type="checkbox" id="c5"><label for="c5">Chin tucks (3 sets)</label></li>
+                <li><input type="checkbox" id="c6"><label for="c6">10+ minute walk</label></li>
+                <li><input type="checkbox" id="c7"><label for="c7">Evening mobility</label></li>
+            </ul>
+        </div>
+
+        <div class="glass">
+            <div class="section-heading" style="margin-top: 0;">
+                <div class="heading-left">
+                    <div class="accent-line"></div>
+                    <h2>Exercise Timer</h2>
+                </div>
+            </div>
+            <div class="timer-display" id="timerDisplay">00:30</div>
+            <div class="timer-buttons">
+                <button class="btn btn-primary" id="startBtn">Start</button>
+                <button class="btn btn-secondary" id="resetBtn">Reset</button>
+            </div>
+            <div class="timer-presets" id="timerPresets">
+                <button class="preset" data-sec="20">20s</button>
+                <button class="preset active" data-sec="30">30s</button>
+                <button class="preset" data-sec="45">45s</button>
+                <button class="preset" data-sec="60">1m</button>
+                <button class="preset" data-sec="120">2m</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== GUIDE TAB ============== -->
+    <section class="tab-panel" id="tab-guide">
+        <div class="glass">
+            <div class="section-heading" style="margin-top: 0;">
+                <div class="heading-left">
+                    <div class="accent-line"></div>
+                    <h2>Wall Test</h2>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 14px;">
+                Stand with heels, butt, upper back, and head against the wall. Check for these issues:
+            </p>
+            <ul class="guide-list">
+                <li><strong>Head not touching wall</strong> — Forward head posture</li>
+                <li><strong>Big gap at lower back</strong> — Anterior pelvic tilt</li>
+                <li><strong>Shoulders hard to flatten</strong> — Rounded shoulders / kyphosis</li>
+                <li><strong>Knees / hips uncomfortable</strong> — Tight hip flexors</li>
+            </ul>
+        </div>
+
+        <div class="glass">
+            <div class="section-heading" style="margin-top: 0;">
+                <div class="heading-left">
+                    <div class="accent-line"></div>
+                    <h2>Key Principles</h2>
+                </div>
+            </div>
+            <div class="tips-grid">
+                <div class="tip"><div class="tip-icon">⚡</div><div><strong>Slow & Controlled</strong><br><span style="color:var(--text-muted)">Quality form beats reps. Move with intention.</span></div></div>
+                <div class="tip"><div class="tip-icon">🌬️</div><div><strong>Breathe Normally</strong><br><span style="color:var(--text-muted)">Don't hold breath. Exhale on exertion.</span></div></div>
+                <div class="tip"><div class="tip-icon">🔁</div><div><strong>Consistency Wins</strong><br><span style="color:var(--text-muted)">15 min daily beats 1 hour once a week.</span></div></div>
+                <div class="tip"><div class="tip-icon">⏰</div><div><strong>Move Every 30 min</strong><br><span style="color:var(--text-muted)">Set hourly reminders to stand and reset.</span></div></div>
+                <div class="tip"><div class="tip-icon">📈</div><div><strong>Be Patient</strong><br><span style="color:var(--text-muted)">Visible change takes 4–8 weeks.</span></div></div>
+                <div class="tip"><div class="tip-icon">⚠️</div><div><strong>Pain ≠ Gain</strong><br><span style="color:var(--text-muted)">Sharp pain means stop. Soreness is okay.</span></div></div>
+            </div>
+        </div>
+
+        <div class="glass">
+            <div class="section-heading" style="margin-top: 0;">
+                <div class="heading-left">
+                    <div class="accent-line"></div>
+                    <h2>Posture Reset (Every Hour)</h2>
+                </div>
+            </div>
+            <ul class="guide-list">
+                <li><strong>Chin tuck</strong> — Pull head straight back, hold 5 sec × 3</li>
+                <li><strong>Shoulder rolls</strong> — Backward × 10</li>
+                <li><strong>Stand & extend</strong> — Reach arms up, lean back gently</li>
+                <li><strong>Glute squeeze</strong> — Stand & squeeze for 10 sec × 3</li>
+                <li><strong>Look up</strong> — Stretch neck back gently × 5 breaths</li>
+            </ul>
+        </div>
+    </section>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+    <a href="#" data-nav="today"><span>🏠</span>Today</a>
+    <a href="#" data-nav="week"><span>📅</span>Week</a>
+    <a href="#" data-nav="library"><span>📚</span>Library</a>
+    <a href="#" data-nav="track"><span>✓</span>Track</a>
+    <a href="#" data-nav="guide"><span>💡</span>Guide</a>
+</nav>
+
+<script>
+// =============================================
+// EXERCISE DATABASE
+// =============================================
+const exercises = {
+    deadbug: {
+        name: "Dead Bug", cat: "core", badge: "Core",
+        sets: "3 × 8–12", rest: "30–45s",
+        cue: "Keep lower back pressed into floor. Move slowly and controlled.",
+        videoId: "4XLEnwUr1d8", source: "E3 Rehab"
+    },
+    plank: {
+        name: "Plank", cat: "core", badge: "Core",
+        sets: "3 × 20–40s", rest: "30–45s",
+        cue: "Push the floor away. Squeeze glutes. Body straight as a board.",
+        videoId: "pSHjTRCQxIw", source: "Bob & Brad"
+    },
+    birddog: {
+        name: "Bird Dog", cat: "core", badge: "Core",
+        sets: "3 × 8 each side", rest: "30s",
+        cue: "Move slowly, keep hips level, don't arch lower back.",
+        videoId: "wiFNA3sqjCA", source: "Athlean-X"
+    },
+    glutebridge: {
+        name: "Glute Bridge", cat: "glutes", badge: "Glutes",
+        sets: "3 × 12–15", rest: "30–45s",
+        cue: "Squeeze glutes hard at top. Don't hyperextend lower back.",
+        videoId: "OUgsJ8-Vi0E", source: "Athlean-X"
+    },
+    clamshell: {
+        name: "Clamshell", cat: "glutes", badge: "Glutes",
+        sets: "3 × 15 each side", rest: "30s",
+        cue: "Keep hips stacked, don't roll backward. Feel it in side-glute.",
+        videoId: "gFyIjunfbbg", source: "Hinge Health"
+    },
+    facepull: {
+        name: "Face Pull", cat: "back", badge: "Upper Back",
+        sets: "3 × 15–20", rest: "30–45s",
+        cue: "Pull to face, elbows high, externally rotate at end.",
+        videoId: "rep-qVOkqgk", source: "Jeff Nippard"
+    },
+    wallslide: {
+        name: "Wall Slide / Angel", cat: "back", badge: "Upper Back",
+        sets: "3 × 10", rest: "30s",
+        cue: "Keep entire back and arms touching wall. Move slowly.",
+        videoId: "D351y9ecIwc", source: "MGH Orthopaedics"
+    },
+    yraise: {
+        name: "Prone Y Raise", cat: "back", badge: "Upper Back",
+        sets: "3 × 10–12", rest: "30s",
+        cue: "Thumbs up, lift in Y shape, squeeze shoulder blades together.",
+        videoId: "T1FcTq3WjMM", source: "FitFx Training"
+    },
+    row: {
+        name: "Bent-Over Row", cat: "back", badge: "Upper Back",
+        sets: "3 × 10–12", rest: "45s",
+        cue: "Pull elbows back. Don't shrug. Squeeze shoulder blades.",
+        videoId: "FWJR5Ve8bnQ", source: "Athlean-X"
+    },
+    hipflexor: {
+        name: "Hip Flexor Stretch", cat: "stretch", badge: "Stretch",
+        sets: "2 × 30s each", rest: "Daily",
+        cue: "Tuck pelvis under (posterior tilt) for a deeper stretch.",
+        videoId: "YQmpO9VT2X4", source: "Tom Merrick"
+    },
+    thoracic: {
+        name: "Thoracic Extension", cat: "mobility", badge: "Mobility",
+        sets: "2 × 10", rest: "Daily",
+        cue: "Move only through upper back, not lower back.",
+        videoId: "uaPYcTNEw_A", source: "Swift Movement Academy"
+    },
+    catcow: {
+        name: "Cat-Cow Stretch", cat: "mobility", badge: "Mobility",
+        sets: "2 × 10", rest: "Morning",
+        cue: "Move slowly. Exhale on cat (round), inhale on cow (arch).",
+        videoId: "kqnua4rHVVA", source: "Yoga With Adriene"
+    },
+    chintuck: {
+        name: "Chin Tuck", cat: "mobility", badge: "Mobility",
+        sets: "3 × 10", rest: "5s hold",
+        cue: "Make a 'double chin'. Pull head straight back, not down.",
+        videoId: "wQylqaCl8Zo", source: "Bob & Brad"
+    },
+    routine10: {
+        name: "10-Min Daily Posture Fix", cat: "routine", badge: "Routine",
+        sets: "Full routine", rest: "Daily",
+        cue: "Best for: reversing damage from long sitting sessions.",
+        videoId: "RqcOCBb4arc", source: "Jeremy Ethier"
+    },
+    routineFwd: {
+        name: "Forward Head Posture Fix", cat: "routine", badge: "Routine",
+        sets: "Full routine", rest: "3×/week",
+        cue: "Best for: tech neck from phone & screen use.",
+        videoId: "LT_dFRnmdGs", source: "Athlean-X"
+    },
+    routineRound: {
+        name: "Rounded Shoulders Fix", cat: "routine", badge: "Routine",
+        sets: "Full routine", rest: "3×/week",
+        cue: "Best for: hunched shoulders from desk work.",
+        videoId: "oLwTC-lAJws", source: "Jeremy Ethier"
+    },
+    routineLow: {
+        name: "Lower Back Pain Relief", cat: "routine", badge: "Routine",
+        sets: "Full routine", rest: "Daily",
+        cue: "Best for: tight, painful lower back.",
+        videoId: "DWmGArQBtFI", source: "Bob & Brad"
+    }
+};
+
+// =============================================
+// WEEKLY PLAN (0 = Sunday)
+// =============================================
+const weekPlan = [
+    { day: "Sunday", focus: "Rest + Light Stretching", exercises: ["catcow","hipflexor","thoracic"] },
+    { day: "Monday", focus: "Core + Glutes + Stretch", exercises: ["deadbug","plank","glutebridge","hipflexor","catcow"] },
+    { day: "Tuesday", focus: "Upper Back + Mobility", exercises: ["facepull","wallslide","yraise","thoracic","chintuck"] },
+    { day: "Wednesday", focus: "Core + Glutes", exercises: ["birddog","plank","glutebridge","clamshell","hipflexor"] },
+    { day: "Thursday", focus: "Mobility + Light Walk", exercises: ["catcow","thoracic","wallslide","chintuck"] },
+    { day: "Friday", focus: "Core + Upper Back", exercises: ["deadbug","plank","facepull","row","yraise"] },
+    { day: "Saturday", focus: "Full Routine Day", exercises: ["routine10","routineFwd"] }
+];
+
+// =============================================
+// VIDEO FACADE - Lazy-load YouTube embed on click
+// with progressive thumbnail fallback (maxres -> hq -> mq)
+// and graceful fallback if embed fails.
+// =============================================
+function makeVideo(videoId, source, title) {
+    const safeTitle = (title || 'Exercise video').replace(/"/g, '&quot;');
+    return `
+        <div class="video-wrap">
+            <button type="button" class="video-thumb" data-vid="${videoId}" aria-label="Play ${safeTitle} video">
+                <img class="thumb-img" loading="lazy" decoding="async"
+                    src="https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg"
+                    data-fallbacks="https://i.ytimg.com/vi/${videoId}/hqdefault.jpg|https://i.ytimg.com/vi/${videoId}/mqdefault.jpg"
+                    alt="">
+                <span class="play-btn" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+            </button>
+        </div>
+        <div class="video-source">
+            <span class="src">Source: ${source}</span>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=${videoId}" target="_blank" rel="noopener noreferrer">
+                Open in YouTube ↗
+            </a>
+        </div>
+    `;
+}
+
+function showVideoFallback(wrap, videoId) {
+    wrap.innerHTML = `
+        <div class="video-fallback">
+            <div class="video-fallback-title">Video can't play here</div>
+            <div class="video-fallback-msg">The owner restricted embedding. Tap below to watch on YouTube.</div>
+            <a class="btn btn-primary" href="https://www.youtube.com/watch?v=${videoId}" target="_blank" rel="noopener noreferrer">
+                Watch on YouTube ↗
+            </a>
+        </div>`;
+}
+
+function attachVideoFacades(root) {
+    root.querySelectorAll('.thumb-img').forEach(img => {
+        if (img.dataset.bound) return;
+        img.dataset.bound = '1';
+        img.addEventListener('error', function onErr() {
+            const list = (img.dataset.fallbacks || '').split('|').filter(Boolean);
+            const next = list.shift();
+            if (next) {
+                img.dataset.fallbacks = list.join('|');
+                img.src = next;
+            } else {
+                img.removeEventListener('error', onErr);
+            }
+        });
+        img.addEventListener('load', () => {
+            // YouTube returns a 120x90 placeholder when maxres is missing
+            if (img.naturalWidth < 200) {
+                const list = (img.dataset.fallbacks || '').split('|').filter(Boolean);
+                const next = list.shift();
+                if (next) {
+                    img.dataset.fallbacks = list.join('|');
+                    img.src = next;
+                }
+            }
+        });
+    });
+
+    root.querySelectorAll('.video-thumb').forEach(thumb => {
+        if (thumb.dataset.bound) return;
+        thumb.dataset.bound = '1';
+        thumb.addEventListener('click', () => {
+            const vid = thumb.dataset.vid;
+            const wrap = thumb.parentElement;
+            const iframe = document.createElement('iframe');
+            iframe.className = 'video-iframe';
+            iframe.title = 'Exercise video';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.setAttribute('allowfullscreen', '');
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            iframe.src = `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+            let loaded = false;
+            iframe.addEventListener('load', () => { loaded = true; });
+            iframe.addEventListener('error', () => showVideoFallback(wrap, vid));
+            wrap.innerHTML = '';
+            wrap.appendChild(iframe);
+            // Safety net: if the iframe never finishes loading in 8s, offer a fallback button.
+            setTimeout(() => {
+                if (!loaded && wrap.contains(iframe)) {
+                    const overlay = document.createElement('div');
+                    overlay.className = 'video-fallback';
+                    overlay.style.background = 'rgba(0,0,0,0.55)';
+                    overlay.innerHTML = `
+                        <div class="video-fallback-title">Taking a while to load…</div>
+                        <a class="btn btn-primary" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener noreferrer">
+                            Watch on YouTube ↗
+                        </a>`;
+                    wrap.appendChild(overlay);
+                }
+            }, 8000);
+        });
+    });
+}
+
+// =============================================
+// RENDER EXERCISE CARD
+// =============================================
+function renderExercise(key, idx) {
+    const ex = exercises[key];
+    const num = (typeof idx === 'number') ? idx + 1 : '';
+    return `
+        <article class="exercise" data-cat="${ex.cat}">
+            <div class="ex-top">
+                <div>
+                    <div class="ex-title">${ex.name}</div>
+                    <span class="badge badge-${ex.cat}">${ex.badge}</span>
+                </div>
+                ${num !== '' ? `<div class="ex-num">${num}</div>` : ''}
+            </div>
+            <div class="ex-meta">
+                <div class="ex-meta-item">
+                    <div class="ex-meta-label">Sets / Reps</div>
+                    <div class="ex-meta-val">${ex.sets}</div>
+                </div>
+                <div class="ex-meta-item">
+                    <div class="ex-meta-label">Rest / When</div>
+                    <div class="ex-meta-val">${ex.rest}</div>
+                </div>
+            </div>
+            <div class="cue-box"><strong>Cue:</strong> ${ex.cue}</div>
+            ${makeVideo(ex.videoId, ex.source, ex.name)}
+        </article>
+    `;
+}
+
+// =============================================
+// RENDER TODAY
+// =============================================
+let activeDay = new Date().getDay();
+function renderDay(dayIdx) {
+    activeDay = dayIdx;
+    const plan = weekPlan[dayIdx];
+    const todayDate = new Date().getDay();
+    document.getElementById('todayLabel').textContent = (dayIdx === todayDate) ? 'TODAY' : 'SELECTED';
+    document.getElementById('todayName').textContent = plan.day;
+    document.getElementById('todayFocus').textContent = plan.focus;
+    document.getElementById('statExercises').textContent = plan.exercises.length;
+    const totalSets = plan.exercises.reduce((sum, k) => {
+        const m = exercises[k].sets.match(/^(\d+)/);
+        return sum + (m ? parseInt(m[1]) : 1);
+    }, 0);
+    document.getElementById('statSets').textContent = totalSets;
+    document.getElementById('statTime').textContent = '~' + Math.max(10, plan.exercises.length * 4);
+    document.getElementById('dayCount').textContent = plan.exercises.length + ' moves';
+
+    const wrap = document.getElementById('todayWorkout');
+    wrap.innerHTML = plan.exercises.map((k, i) => renderExercise(k, i)).join('');
+    attachVideoFacades(wrap);
+
+    document.querySelectorAll('.day-pill').forEach(p => {
+        p.classList.toggle('active', parseInt(p.dataset.day) === dayIdx);
+    });
+}
+
+// =============================================
+// RENDER WEEK
+// =============================================
+function renderWeek() {
+    const today = new Date().getDay();
+    const grid = document.getElementById('weekGrid');
+    grid.innerHTML = weekPlan.map((p, i) => `
+        <div class="week-row ${i === today ? 'is-today' : ''}" data-day="${i}">
+            <div class="day">${p.day}</div>
+            <div class="focus">${p.focus}</div>
+        </div>
+    `).join('');
+    grid.querySelectorAll('.week-row').forEach(row => {
+        row.addEventListener('click', () => {
+            const d = parseInt(row.dataset.day);
+            switchTab('today');
+            renderDay(d);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+}
+
+// =============================================
+// RENDER LIBRARY
+// =============================================
+function renderLibrary(filter = 'all') {
+    const list = document.getElementById('libraryList');
+    const items = Object.keys(exercises).filter(k => filter === 'all' || exercises[k].cat === filter);
+    list.innerHTML = items.map(k => renderExercise(k)).join('');
+    attachVideoFacades(list);
+}
+
+// =============================================
+// TABS
+// =============================================
+function switchTab(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+    document.querySelectorAll('.bottom-nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === name));
+    try { localStorage.setItem('posture_lastTab', name); } catch (_) {}
+    if (history && history.replaceState) {
+        try { history.replaceState(null, '', '#' + name); } catch (_) {}
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+document.querySelectorAll('.bottom-nav a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    switchTab(a.dataset.nav);
+}));
+
+// =============================================
+// DAY PILLS
+// =============================================
+document.querySelectorAll('.day-pill').forEach(p => {
+    p.addEventListener('click', () => renderDay(parseInt(p.dataset.day)));
+});
+
+// =============================================
+// CATEGORY FILTER
+// =============================================
+document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLibrary(btn.dataset.cat);
+    });
+});
+
+// =============================================
+// CHECKLIST + PROGRESS
+// =============================================
+function updateProgress() {
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    const done = [...boxes].filter(b => b.checked).length;
+    const pct = Math.round((done / boxes.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `${done} / ${boxes.length} done`;
+}
+document.querySelectorAll('#checklist input').forEach(box => {
+    const today = new Date().toDateString();
+    const key = 'posture_' + box.id + '_' + today;
+    box.checked = localStorage.getItem(key) === 'true';
+    box.addEventListener('change', () => {
+        localStorage.setItem(key, box.checked);
+        updateProgress();
+    });
+});
+
+// =============================================
+// TIMER
+// =============================================
+let tSec = 30, tInterval = null, tRunning = false;
+function tDisplay() {
+    const m = Math.floor(tSec / 60), s = tSec % 60;
+    document.getElementById('timerDisplay').textContent =
+        String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+document.getElementById('startBtn').addEventListener('click', () => {
+    const btn = document.getElementById('startBtn');
+    if (tRunning) {
+        clearInterval(tInterval);
+        tRunning = false;
+        btn.textContent = 'Resume';
+    } else {
+        tInterval = setInterval(() => {
+            if (tSec > 0) { tSec--; tDisplay(); }
+            else {
+                clearInterval(tInterval);
+                tRunning = false;
+                btn.textContent = 'Start';
+                if ('vibrate' in navigator) navigator.vibrate([200, 100, 200, 100, 200]);
+            }
+        }, 1000);
+        tRunning = true;
+        btn.textContent = 'Pause';
+    }
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+    clearInterval(tInterval);
+    tRunning = false;
+    document.getElementById('startBtn').textContent = 'Start';
+    const active = document.querySelector('.preset.active');
+    tSec = active ? parseInt(active.dataset.sec) : 30;
+    tDisplay();
+});
+document.querySelectorAll('.preset').forEach(p => {
+    p.addEventListener('click', () => {
+        document.querySelectorAll('.preset').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        clearInterval(tInterval);
+        tRunning = false;
+        document.getElementById('startBtn').textContent = 'Start';
+        tSec = parseInt(p.dataset.sec);
+        tDisplay();
+    });
+});
+
+// =============================================
+// INIT
+// =============================================
+renderDay(new Date().getDay());
+renderWeek();
+renderLibrary();
+updateProgress();
+tDisplay();
+
+// Restore last-viewed tab from URL hash or localStorage.
+(function restoreTab() {
+    const valid = ['today', 'week', 'library', 'track', 'guide'];
+    const hash = (location.hash || '').replace('#', '');
+    let tab = valid.includes(hash) ? hash : null;
+    if (!tab) {
+        try { tab = localStorage.getItem('posture_lastTab'); } catch (_) {}
+    }
+    if (tab && valid.includes(tab) && tab !== 'today') switchTab(tab);
+    else {
+        // Ensure bottom-nav reflects the default 'today' state.
+        document.querySelectorAll('.bottom-nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === 'today'));
+    }
+})();
+</script>
+</body>
+</html>
